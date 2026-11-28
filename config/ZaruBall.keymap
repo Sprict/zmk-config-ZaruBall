@@ -33,11 +33,24 @@
     acceleration-exponent = <2>;   // 2 = 速くなるほど急に伸びる
 };
 
+// マウスレイヤーを自動で出す設定
+/ {
+    zip_mouse_layer: zip_mouse_layer {
+        compatible = "zmk,input-processor-temp-layer";
+        #input-processor-cells = <2>;
+        // 最後のキー入力から 300ms 以内は出さない（打鍵中にボールに触れたときの誤爆防止）
+        require-prior-idle-ms = <300>;
+        // 押してもマウスレイヤーを解除しないキー:
+        // クリック・スクロール・進む/戻る・スクロール用キー(48)・Shift(50)・Alt(70)・Ctrl(71, 74)
+        excluded-positions = <34 35 36 37 38 43 44 45 46 47 48 53 54 55 56 61 62 63 64 67 50 70 71 74>;
+    };
+};
+
 &trackball_listener {
     input-processors = <
                          &pointer_accel
                          &zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_Y_INVERT | INPUT_TRANSFORM_X_INVERT)
-                         &zip_temp_layer MOUSE 500
+                         &zip_mouse_layer MOUSE 500
     >;
 
     scroller {
@@ -79,16 +92,20 @@
     combos {
         compatible = "zmk,combos";
 
-        JP {
-            bindings = <&kp LA(GRAVE)>;
+        // D+F で必ず英語入力（IME オフ）
+        EN {
+            bindings = <&kp LANG2>;
             key-positions = <36 35>;
             timeout-ms = <20>;
+            require-prior-idle-ms = <150>; // 打鍵中の d,f 連打で誤爆しないように
         };
 
-        EN {
-            bindings = <&kp LA(GRAVE)>;
+        // J+K で必ず日本語入力（IME オン）
+        JP {
+            bindings = <&kp LANG1>;
             key-positions = <45 46>;
             timeout-ms = <20>;
+            require-prior-idle-ms = <150>;
         };
 
         single {
@@ -136,7 +153,7 @@
 &trans     &kp F1        &kp F2        &kp F3        &kp F4        &kp F5                   &trans  &trans  &trans  &trans              &kp F6          &kp F7           &kp F8        &kp F9            &kp F10        &kp F11
 &trans     &trans        &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp HOME                 &trans  &trans  &trans  &trans              &kp CARET       &kp LESS_THAN    &kp EQUAL     &kp GREATER_THAN  &trans         &kp F12
 &kp TILDE  &kp NUMBER_0  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp PERIOD  &kp PG_UP    &trans  &trans  &trans  &trans    &kp LPAR  &kp UNDERSCORE  &kp PLUS         &kp MINUS     &kp ASTERISK      &kp SLASH      &kp PERCENT
-&trans     &kp DOLLAR    &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp END     &kp PG_DN    &trans  &trans  &trans  &trans    &kp RPAR  &trans          &kp EXCLAMATION  &kp QUESTION  &kp COLON         &kp SEMICOLON  &none
+&trans     &kp DOLLAR    &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp END     &kp PG_DN    &trans  &trans  &trans  &trans    &kp RPAR  &trans          &kp EXCLAMATION  &kp QUESTION  &kp COLON         &kp SEMICOLON  &caps_word
 &trans     &kp RSHFT                   &trans        &trans        &trans      &trans                                         &trans    &trans                                                                          &studio_unlock
             >;
         };
@@ -156,7 +173,7 @@
         system {
             bindings = <
 &trans  &trans        &trans        &trans        &trans          &trans            &trans  &trans  &trans  &trans            &out OUT_TOG  &trans      &trans    &trans         &trans     &trans
-&trans  &trans        &bt BT_SEL 4  &bt BT_CLR    &bt BT_CLR_ALL  &trans            &trans  &trans  &trans  &trans            &trans        &kp INSERT  &kp HOME  &kp PAGE_UP    &trans     &trans
+&trans  &trans        &bt BT_SEL 4  &bt BT_CLR    &trans          &trans            &trans  &trans  &trans  &trans            &trans        &kp INSERT  &kp HOME  &kp PAGE_UP    &trans     &trans
 &kp F1  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &kp F6  &trans    &trans  &trans  &trans  &trans    &trans  &kp F7        &kp DELETE  &kp END   &kp PAGE_DOWN  &kp K_APP  &kp F12
 &trans  &kp F2        &kp F3        &kp F4        &kp F5          &trans  &trans    &trans  &trans  &trans  &trans    &trans  &trans        &kp F8      &kp F9    &kp F10        &kp F11    &trans
 &trans  &trans                      &trans        &trans          &trans  &trans                                      &trans  &trans                                                        &trans
