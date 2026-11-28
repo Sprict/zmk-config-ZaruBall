@@ -2,6 +2,7 @@
 
 #include <behaviors/rgbled_widget.dtsi>
 #include <input/processors.dtsi>
+#include <behaviors/input_gestures_accel.dtsi>
 #include <dt-bindings/zmk/input_transform.h>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
@@ -20,8 +21,19 @@
 
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
 
+// トラックボールの加速（ゆっくり動かすと遅く、速く転がすと遠くまで）
+&pointer_accel {
+    track-remainders;              // 端数を持ち越して、ゆっくりでも動きが途切れないようにする
+    min-factor = <600>;            // ゆっくり動かしたとき 0.6倍
+    max-factor = <2500>;           // 速く転がしたとき 2.5倍
+    speed-threshold = <1000>;      // この速さ(counts/秒)で 1.0倍
+    speed-max = <4000>;            // この速さ以上で max-factor
+    acceleration-exponent = <2>;   // 2 = 速くなるほど急に伸びる
+};
+
 &trackball_listener {
     input-processors = <
+                         &pointer_accel
                          &zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_Y_INVERT | INPUT_TRANSFORM_X_INVERT)
                          &zip_temp_layer MOUSE 500
     >;
