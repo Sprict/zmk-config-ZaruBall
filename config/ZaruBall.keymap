@@ -41,8 +41,8 @@
         // 最後のキー入力から 300ms 以内は出さない（打鍵中にボールに触れたときの誤爆防止）
         require-prior-idle-ms = <300>;
         // 押してもマウスレイヤーを解除しないキー:
-        // クリック・スクロール・進む/戻る・スクロール用キー(48)・Shift(50)・Alt(70)・Ctrl(71, 74)
-        excluded-positions = <34 35 36 37 38 43 44 45 46 47 48 53 54 55 56 61 62 63 64 67 50 70 71 74>;
+        // クリック・スクロール・進む/戻る・スクロール用キー(48)・Shift(50)・Alt(70)・Ctrl(72, 74)
+        excluded-positions = <34 35 36 37 38 43 44 45 46 47 48 53 54 55 56 61 62 63 64 67 50 70 72 74>;
     };
 };
 
@@ -128,7 +128,7 @@
 &kp GRAVE       &kp Q         &kp W         &kp E         &kp R             &kp T                          &trans  &trans  &trans  &trans                       &kp Y            &kp U   &kp I      &kp O       &kp P      &kp BACKSLASH
 &kp TAB         &kp A         &kp S         &kp D         &kp F             &kp G         &kp BACKSPACE    &trans  &trans  &trans  &trans    &kp LEFT_BRACKET   &kp N            &kp J   &kp K      &kp L       &kp SEMI   &kp ENTER
 &kp LEFT_SHIFT  &kp Z         &kp X         &kp C         &kp V             &kp B         &kp ENTER        &trans  &trans  &trans  &trans    &kp RIGHT_BRACKET  &kp H            &kp M   &kp COMMA  &kp PERIOD  &kp SLASH  &kp RIGHT_SHIFT
-&kp LEFT_WIN    &trans                      &kp LEFT_ALT  &kp LEFT_CONTROL  &kp SPACE     &mo 2                                              &mt RCTRL TAB      &lt 3 BACKSPACE                                            &to 0
+&kp LEFT_WIN    &trans                      &kp LEFT_ALT  &kp SPACE         &kp LEFT_CONTROL &mo 2                                              &mt RCTRL TAB      &lt 3 BACKSPACE                                            &to 0
             >;
 
             sensor-bindings = <&scroll_down_up>;
