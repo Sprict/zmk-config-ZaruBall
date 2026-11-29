@@ -105,6 +105,13 @@
             #binding-cells = <0>;
             bindings = <&out OUT_BLE>, <&bt BT_SEL 1>, <&to PROCREATE>;
         };
+
+        // Procreate: 押している間だけ消しゴム(E)、離したらブラシ(B)に戻る
+        eraser: eraser {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp E>, <&macro_pause_for_release>, <&macro_tap &kp B>;
+        };
     };
 };
 
@@ -210,13 +217,13 @@
         };
 
 // Procreate 用（左手）。左上=PCに戻る、Q/W=ブラシサイズ、F=レイヤー、左下の空き=⌘、
-// V=ブラシ・B=変形（入れ替え）、左親指=取り消し(⌘Z)、左親指の外側=やり直し(⇧⌘Z)、つまみ=ブラシサイズ。ほかは普段のキーのまま
+// E=押している間だけ消しゴム、V=ブラシ・B=変形（入れ替え）、左親指=取り消し(⌘Z)、左親指の外側=やり直し(⇧⌘Z)、つまみ=ブラシサイズ。ほかは普段のキーのまま
         procreate {
             display-name = "Procreate";
             sensor-bindings = <&inc_dec_kp RIGHT_BRACKET LEFT_BRACKET>;
             bindings = <
 &to_pc  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &eraser  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &kp L  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &kp B  &kp V  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &kp LGUI  &trans  &trans  &kp LG(Z)  &kp LG(LS(Z))  &trans  &trans  &trans
