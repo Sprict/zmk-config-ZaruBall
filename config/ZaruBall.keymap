@@ -42,8 +42,8 @@
         // 最後のキー入力から 300ms 以内は出さない（打鍵中にボールに触れたときの誤爆防止）
         require-prior-idle-ms = <300>;
         // 押してもマウスレイヤーを解除しないキー:
-        // クリック・スクロール・進む/戻る・スクロール用キー(48)・Shift(50, 67)・Alt(70)・Ctrl(72, 74)
-        excluded-positions = <34 35 36 37 43 44 45 46 47 48 53 54 55 61 62 63 64 50 67 70 72 74>;
+        // クリック・スクロール・進む/戻る・スクロール用キー(66)・Shift(50, 67)・Alt(70)・Ctrl(72, 74)
+        excluded-positions = <34 35 36 37 43 44 45 46 47 66 53 54 55 61 62 63 64 50 67 70 72 74>;
     };
 };
 
@@ -183,8 +183,8 @@
             bindings = <
 &trans     &trans  &trans  &trans  &trans  &trans                     &trans  &trans  &trans  &trans                     &trans  &trans  &trans  &trans      &trans            &trans
 &trans     &trans   &trans   &trans   &trans   &trans                      &trans  &trans  &trans  &trans                     &trans   &trans   &trans   &trans       &trans             &trans
-&trans    &trans   &mkp RCLK       &mkp MCLK       &mkp LCLK       &msc SCRL_UP    &trans     &trans  &trans  &trans  &trans    &msc SCRL_LEFT   &msc SCRL_UP    &mkp LCLK       &mkp MCLK       &mkp RCLK           &mo 2                     &trans
-&trans  &trans   &trans   &mkp MB4        &mkp MB5        &msc SCRL_DOWN  &trans    &trans  &trans  &trans  &trans    &msc SCRL_RIGHT  &msc SCRL_DOWN  &mkp MB4        &mkp MB5        &trans  &trans         &trans
+&trans    &trans   &mkp RCLK       &mkp MCLK       &mkp LCLK       &msc SCRL_UP    &trans     &trans  &trans  &trans  &trans    &msc SCRL_LEFT   &msc SCRL_UP    &mkp LCLK       &mkp MCLK       &mkp RCLK           &trans                     &trans
+&trans  &trans   &trans   &mkp MB4        &mkp MB5        &msc SCRL_DOWN  &trans    &trans  &trans  &trans  &trans    &msc SCRL_RIGHT  &msc SCRL_DOWN  &mkp MB4        &mkp MB5        &trans  &mo 2         &trans
 &trans              &trans                          &trans          &trans          &trans          &trans                                               &trans           &trans                                                                                        &trans
             >;
         };
