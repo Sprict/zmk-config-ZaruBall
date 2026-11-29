@@ -30,7 +30,7 @@
     min-factor = <150>;            // ゆっくり動かしたとき 0.15倍
     max-factor = <2500>;           // 速く転がしたとき 2.5倍
     speed-threshold = <3500>;      // この速さ(counts/秒)で 1.0倍
-    speed-max = <4000>;            // この速さ以上で max-factor
+    speed-max = <6000>;            // この速さ以上で max-factor
     acceleration-exponent = <3>;   // 3 = 遅い間は伸びず、速くなると急に伸びる
 };
 
