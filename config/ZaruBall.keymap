@@ -27,9 +27,9 @@
 &pointer_accel {
     input-type = <INPUT_EV_REL>;
     track-remainders;              // 端数を持ち越して、ゆっくりでも動きが途切れないようにする
-    min-factor = <400>;            // ゆっくり動かしたとき 0.4倍
-    max-factor = <1700>;           // 速く転がしたとき 1.7倍
-    speed-threshold = <1000>;      // この速さ(counts/秒)で 1.0倍
+    min-factor = <300>;            // ゆっくり動かしたとき 0.3倍
+    max-factor = <2500>;           // 速く転がしたとき 2.5倍
+    speed-threshold = <1500>;      // この速さ(counts/秒)で 1.0倍
     speed-max = <4000>;            // この速さ以上で max-factor
     acceleration-exponent = <2>;   // 2 = 速くなるほど急に伸びる
 };
