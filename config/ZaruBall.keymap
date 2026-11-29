@@ -27,9 +27,9 @@
 &pointer_accel {
     input-type = <INPUT_EV_REL>;
     track-remainders;              // 端数を持ち越して、ゆっくりでも動きが途切れないようにする
-    min-factor = <300>;            // ゆっくり動かしたとき 0.3倍
+    min-factor = <150>;            // ゆっくり動かしたとき 0.15倍
     max-factor = <2500>;           // 速く転がしたとき 2.5倍
-    speed-threshold = <1500>;      // この速さ(counts/秒)で 1.0倍
+    speed-threshold = <2000>;      // この速さ(counts/秒)で 1.0倍
     speed-max = <4000>;            // この速さ以上で max-factor
     acceleration-exponent = <2>;   // 2 = 速くなるほど急に伸びる
 };
@@ -58,7 +58,7 @@
         layers = <SCROLL>;
         input-processors = <
                             &zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT)
-                            &zip_xy_scaler 1 120
+                            &zip_xy_scaler 2 15   // なめらかスクロール(1ノッチ=16)に合わせた値
                             &zip_xy_to_scroll_mapper
         >;
     };
