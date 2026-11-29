@@ -224,13 +224,13 @@
         };
 
 // Procreate 用（左手）。左上=PCに戻る、Q/W=ブラシサイズ、F=レイヤー、左下の空き=⌘、
-// E=押している間だけ消しゴム、V=ブラシ、T=変形、Space=押している間だけクイックメニュー、左親指=取り消し(⌘Z)、左親指の外側=やり直し(⇧⌘Z)、つまみ=ブラシサイズ。ほかは普段のキーのまま
+// E=押している間だけ消しゴム、V=ブラシ、R=変形、Space=押している間だけクイックメニュー、左親指=取り消し(⌘Z)、左親指の外側=やり直し(⇧⌘Z)、つまみ=ブラシサイズ。ほかは普段のキーのまま
         procreate {
             display-name = "Procreate";
             sensor-bindings = <&inc_dec_kp RIGHT_BRACKET LEFT_BRACKET>;
             bindings = <
 &to_pc  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &eraser  &trans  &kp V  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &eraser  &kp V  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &kp L  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &kp B  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &kp LGUI  &trans  &qmenu  &kp LG(Z)  &kp LG(LS(Z))  &trans  &trans  &trans
